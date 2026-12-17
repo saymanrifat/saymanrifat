@@ -1,14 +1,19 @@
 ---
 title: "The tools I use to build"
 date: "2026-05-20"
-excerpt: "A running list of my editor, shell, and daily toolkit — and why each one stays."
+excerpt: "How I choose tools when moving between mobile development, web work, and writing."
 tags: ["tools"]
+updated: "2026-12-17"
 ---
 
-I keep this list short on purpose.
+My everyday setup starts with a Mac, a code editor, and Git. The languages change with the project. I use TypeScript for web work, Kotlin for Android, and Swift for native iOS development.
 
-- Editor: a code editor on Mac for the languages I touch.
-- Languages: TypeScript for web, Kotlin & Swift for native.
-- Version control: plain git.
+## A small test for a tool
 
-The point isn't the tools. It is that I can move from idea to shipping with zero friction.
+Take a typo in a published note. How many places would I need to edit to correct its title on the page, in the archive, and in the RSS feed?
+
+On this site, all three read from the same Markdown file. I can change one line, review the diff, and run the build. The useful part of the setup is how little I need to remember when I return to it.
+
+## When the setup changes
+
+A technical essay can get out of date as soon as a project changes. I keep a separate [uses page](/uses) for the current setup and reserve longer notes for the decisions behind it.

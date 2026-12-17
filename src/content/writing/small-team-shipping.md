@@ -1,12 +1,21 @@
 ---
 title: "What a small team can ship"
 date: "2026-06-15"
-excerpt: "Two or three people with full ownership can outpace a large org that never owns anything end to end. Some notes from real work."
+excerpt: "What a small team can learn by following one feature from the interface to release."
 tags: ["process","engineering"]
+updated: "2026-12-17"
 ---
 
-There is a power that comes with a small team that owns its work end to end. No handoffs that lose context. Just the honest loop of write, ship, see what happens.
+A small team can keep an entire feature in view. The person working on a screen can ask the person shaping the API about a confusing response while the details are still fresh.
 
-Small teams ship because they can't waste. Every meeting begs the question "could this be a message?"
+## Follow one change all the way through
 
-The tradeoffs are real, and the learning comes fast, because it is the experience of seeing.
+Imagine adding a retry button to an upload screen. The button is a few lines of UI. The real question is what happens when the first upload succeeds and the response gets lost.
+
+Someone needs to check whether a second attempt creates a duplicate. Someone needs to keep the selected file available after an error. And someone needs to try the whole flow on an unreliable connection.
+
+For a small team, a useful first release might support one file at a time. That keeps the number of states manageable while the team works out the tricky cases.
+
+## Write down the decision
+
+The trade-off is that decisions made in quick conversations can disappear. A short note explaining when to retry and how to recognize an existing upload gives the next person a place to start.

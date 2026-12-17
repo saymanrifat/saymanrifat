@@ -23,3 +23,7 @@ Run `npm run assets` after modifying the icon or social card generator. Check th
 Vercel builds with `npm run build` and serves `dist/`. Keep www.saymanrifat.com as the primary domain and redirect the apex to it. Vercel handles extensionless URLs and removes trailing slashes. Astro preview only serves the canonical paths. When adding a standalone page, include it in the sitemap endpoint.
 
 After deployment verify the domain redirect, slash normalization, missing page status, `/sitemap.xml`, `/robots.txt` and `/rss.xml`. Check indexing in Search Console after recrawling.
+
+## Portfolio
+
+Work entries live in `src/content/work/`. Each entry links to a writing slug in its `note` field. Choose unique filenames across both collections because they share the social image directory. Keep descriptions based on local material. The three cover illustrations are inline SVG in `src/components/Work.astro`.

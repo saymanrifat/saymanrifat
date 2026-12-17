@@ -1,0 +1,46 @@
+---
+import Site from '../../layouts/Site.astro';
+import { projects } from '../../lib/posts';
+import { render, type CollectionEntry } from 'astro:content';
+export async function getStaticPaths() {
+  return (await projects()).map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+interface Props {
+  project: CollectionEntry<'work'>;
+}
+const { project } = Astro.props;
+const { title, summary, stack, kind, note } = project.data;
+const { Content } = await render(project);
+const related = (await projects())
+  .filter((p) => p.id !== project.id)
+  .sort(
+    (a, b) =>
+      Number(b.data.stack.some((t) => stack.includes(t))) -
+      Number(a.data.stack.some((t) => stack.includes(t))),
+  )
+  .slice(0, 2);
+---
+
+<Site {title} description={summary}>
+  <a href="/work">← All work</a>
+  <article class="prose">
+    <small>{kind}</small>
+    <h1>{title}</h1>
+    <p class="lead">{summary}</p>
+    <b>{stack.join(' · ')}</b>
+    <Content />
+  </article>
+  <section>
+    <h2>Keep exploring</h2>
+    <ul class="rows">
+      <li>
+        <a href={'/writing/' + note}>Read the development note →</a>
+      </li>
+      {related.map((p) => (
+        <li>
+          <a href={'/work/' + p.id}>{p.data.title} →</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Site>

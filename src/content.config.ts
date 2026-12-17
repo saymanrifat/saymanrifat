@@ -3,6 +3,17 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 export const collections = {
+  work: defineCollection({
+    loader: glob({ pattern: '*.md', base: './src/content/work' }),
+    schema: z.object({
+      title: z.string(),
+      summary: z.string(),
+      stack: z.array(z.string()),
+      order: z.number(),
+      kind: z.string(),
+      note: z.string(),
+    }),
+  }),
   writing: defineCollection({
     loader: glob({ pattern: '*.md', base: './src/content/writing' }),
     schema: z.object({

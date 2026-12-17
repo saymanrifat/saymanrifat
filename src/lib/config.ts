@@ -8,29 +8,16 @@ export const site = {
   email: 'contact@saymanrifat.com',
   company: 'Umber Lab Limited',
   companyUrl: 'https://www.umberlab.com/members',
-  github: 'https://github.com/saymanrifat',
 } as const;
 
 export const navigation = [
   { href: '/about', label: 'About' },
+  { href: '/work', label: 'Work' },
+  { href: '/now', label: 'Now' },
   { href: '/writing', label: 'Writing' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/contact', label: 'Let’s talk ↗' },
 ] as const;
 
-export const projects = [
-  {
-    title: 'CalMyPenny',
-    icon: 'wallet',
-    detail: 'A money manager app for Android, built with Kotlin.',
-    href: 'https://github.com/saymanrifat/CalMyPenny',
-  },
-  {
-    title: 'AI speaking practice',
-    icon: 'speech',
-    detail: 'A way to practice spoken English with an AI partner.',
-    href: '/writing/speaking-is-the-most-skill',
-  },
-] as const;
 // ── Skills & tools ──
 export const skillGroups = [
   {
@@ -39,7 +26,7 @@ export const skillGroups = [
   },
   {
     label: 'Web',
-    skills: ['SvelteKit', 'Svelte', 'React', 'Node.js', 'Vite', 'HTML/CSS', 'Tailwind'],
+    skills: ['Astro', 'SvelteKit', 'Svelte', 'React', 'Node.js', 'Vite', 'HTML/CSS', 'Tailwind'],
   },
   {
     label: 'Mobile',
@@ -47,7 +34,7 @@ export const skillGroups = [
   },
   {
     label: 'Tools & infra',
-    skills: ['Git & GitHub', 'Vercel', 'Firebase', 'PostgreSQL', 'REST & APIs', 'WordPress'],
+    skills: ['Git', 'Vercel', 'Firebase', 'PostgreSQL', 'REST & APIs', 'WordPress'],
   },
   {
     label: 'AI & integrations',
@@ -83,10 +70,19 @@ export const now = {
     },
     {
       title: 'Calm productivity software',
-      detail: 'Software that reduces noise instead of adding to it.',
+      detail:
+        'I’m thinking about which updates need a notification and which can wait until someone opens the app.',
     },
-    { title: 'This site', detail: 'A quiet corner of the web for writing and public R&D notes.' },
-    { title: 'Reading', detail: 'Design systems and how small teams ship big things.' },
+    {
+      title: 'This site',
+      detail:
+        'I’m documenting the move to Astro and connecting short technical notes to the work behind them.',
+    },
+    {
+      title: 'Reading',
+      detail:
+        'I’m reading about design systems and how small teams keep the same interaction consistent across mobile and web.',
+    },
   ],
 };
 

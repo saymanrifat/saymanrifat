@@ -8,10 +8,32 @@ import { skillGroups } from '../lib/config';
   description="Languages, frameworks, and tools Sayman Rifat uses for native mobile apps, web development, and AI integrations."
 >
   <h1>Skills and tools</h1>
-  {skillGroups.map((group) => (
+  {skillGroups.map((group, i) => (
     <section class="entry">
       <h2>{group.label}</h2>
       <p>{group.skills.join(' · ')}</p>
+      <a
+        href={
+          [
+            '/uses',
+            '/work/personal-site',
+            '/work/umber-lab',
+            '/writing/astro-migration',
+            '/work/speaking',
+          ][i]
+        }
+      >
+        {
+          [
+            'My setup',
+            'Building this website',
+            'Working on mobile products',
+            'Testing a static build',
+            'Conversation practice',
+          ][i]
+        }{' '}
+        →
+      </a>
     </section>
   ))}
   <a href="/about">About my work →</a>

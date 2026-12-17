@@ -1,8 +1,16 @@
+import { getCollection } from 'astro:content';
 import type { APIRoute } from 'astro';
 import { posts } from '../lib/posts';
 import { navigation } from '../lib/config';
 export const GET: APIRoute = async ({ site }) => {
-  const paths = ['/', ...navigation.map((n) => n.href), '/skills', '/now'];
+  const paths = [
+    '/',
+    ...navigation.map((n) => n.href),
+    '/skills',
+    '/experience',
+    '/uses',
+    ...(await getCollection('work')).map((p) => '/work/' + p.id),
+  ];
   const urls = paths.map((path) => '<url><loc>' + new URL(path, site) + '</loc></url>');
   for (const { id, data } of await posts()) {
     urls.push(

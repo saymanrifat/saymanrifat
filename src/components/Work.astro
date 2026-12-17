@@ -1,0 +1,86 @@
+---
+import { projects } from '../lib/posts';
+---
+
+<div class="grid projects">
+  {(await projects()).map(({ id, data }) => (
+    <a href={'/work/' + id}>
+      <div class={'art ' + id}>
+        <svg viewBox="0 0 360 220" aria-hidden="true">
+          {id === 'umber-lab' ? (
+            <g transform="translate(180 85) scale(1 .54) rotate(45)">
+              {[54, 27, 0].map((v, i) => (
+                <g transform={'translate(' + v + ' ' + v + ')'}>
+                  <rect
+                    x="-78"
+                    y="-78"
+                    width="156"
+                    height="156"
+                    rx="24"
+                    fill={['#264536', '#759a7d', '#fcfff1'][i]}
+                    stroke="#385945"
+                  />
+                  {i === 2 && (
+                    <g fill="#537c60">
+                      <rect x="-49" y="-49" width="48" height="98" rx="8" />
+                      <rect x="10" y="-49" width="39" height="44" rx="8" />
+                      <rect x="10" y="5" width="39" height="44" rx="8" />
+                    </g>
+                  )}
+                </g>
+              ))}
+            </g>
+          ) : id === 'speaking' ? (
+            <g>
+              {Array.from({ length: 37 }, (_, i) => {
+                const h = 10 + Math.pow(Math.sin(i * 0.33), 2) * Math.sin((Math.PI * i) / 36) * 111;
+                return (
+                  <rect
+                    x={34 + i * 8}
+                    y={110 - h / 2}
+                    width="5"
+                    height={h}
+                    rx="3"
+                    fill={i < 19 ? '#674e96' : '#9880bf'}
+                  />
+                );
+              })}
+            </g>
+          ) : (
+            <g transform="rotate(-9 180 110)">
+              <rect x="89" y="51" width="204" height="143" rx="10" fill="#af6e4f" />
+              <rect
+                x="74"
+                y="37"
+                width="204"
+                height="143"
+                rx="10"
+                fill="#fffaf3"
+                stroke="#935439"
+              />
+              <path d="M74 61H278" stroke="#b89382" />
+              {[90, 100, 110].map((x) => (
+                <circle cx={x} cy="49" r="2.6" fill="#995b41" />
+              ))}
+              <text
+                x="99"
+                y="129"
+                font-family="Georgia,serif"
+                font-style="italic"
+                font-size="44"
+                fill="#824c34"
+              >
+                Sayman.
+              </text>
+            </g>
+          )}
+        </svg>
+      </div>
+      <small>{data.kind}</small>
+      <h3>
+        {data.title} <span>↗</span>
+      </h3>
+      <p>{data.summary}</p>
+    </a>
+  ))}
+</div>

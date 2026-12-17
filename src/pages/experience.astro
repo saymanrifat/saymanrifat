@@ -1,0 +1,30 @@
+---
+import Site from '../layouts/Site.astro';
+import { experience } from '../lib/config';
+---
+
+<Site
+  title="Experience"
+  description="How Sayman Rifat works on product development at Umber Lab and independently explores speech tools and AI."
+>
+  <h1>Experience</h1>
+  <p class="lead">
+    I work across the interface, the services behind it, and the last stretch from a working feature
+    to a release.
+  </p>
+  {experience.map((job, i) => (
+    <section class="entry">
+      <small>{job.company}</small>
+      <h2>{job.role}</h2>
+      <p>{job.summary}</p>
+      <p>
+        {i === 0
+          ? 'My work covers Android, iOS, and web development. I collaborate with design and product, connect screens to APIs, and help prepare releases.'
+          : 'I explore small questions through prototypes. One I’m working on now is how to help someone keep talking when they get stuck halfway through a sentence.'}
+      </p>
+      <a href={i === 0 ? '/work/umber-lab' : '/work/speaking'}>
+        {i === 0 ? 'Working at Umber Lab' : 'AI speaking practice'} →
+      </a>
+    </section>
+  ))}
+</Site>

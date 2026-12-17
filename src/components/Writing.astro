@@ -1,18 +1,63 @@
 ---
-import { posts, dateLabel } from '../lib/posts';
+import { posts, dateLabel, minutes } from '../lib/posts';
 interface Props {
   limit?: number;
 }
 const entries = (await posts()).slice(0, Astro.props.limit);
+const topics = [...new Set(entries.flatMap((p) => p.data.tags))].sort();
 ---
 
-<ul class="rows">
-  {entries.map(({ id, data }) => (
-    <li>
+{!Astro.props.limit && (
+  <div class="filters" hidden>
+    <input type="search" aria-label="Search writing" placeholder="Search writing" />
+    <select aria-label="Topic">
+      <option value="">All topics</option>
+      {topics.map((t) => (
+        <option value={t}>{t === 'ai' ? 'AI' : t[0].toUpperCase() + t.slice(1)}</option>
+      ))}
+    </select>
+  </div>
+)}
+<ul class="rows notes">
+  {entries.map(({ id, data, body }) => (
+    <li data-tags={data.tags.join(' ')}>
       <a href={'/writing/' + id}>
-        <span>{data.title}</span>
+        <div>
+          <small>
+            {data.tags
+              .map((t) => (t === 'ai' ? 'AI' : t[0].toUpperCase() + t.slice(1)))
+              .join(' · ')}{' '}
+            · {minutes(body)} min read
+          </small>
+          {data.title}
+          <p>{data.excerpt}</p>
+        </div>
         <time datetime={data.date}>{dateLabel(data.date)}</time>
       </a>
     </li>
   ))}
 </ul>
+{!Astro.props.limit && <p id="matches" role="status"></p>}
+<script>
+  const filters = document.querySelector<HTMLElement>('.filters');
+  if (filters) {
+    const input = filters.querySelector('input')!;
+    const topic = filters.querySelector('select')!;
+    const list = document.querySelectorAll<HTMLElement>('.notes li');
+    function filter() {
+      let count = 0;
+      for (const row of list) {
+        row.hidden =
+          !(row.textContent ?? '').toLowerCase().includes(input.value.trim().toLowerCase()) ||
+          (!!topic.value && !row.dataset.tags?.split(' ').includes(topic.value));
+        if (!row.hidden) count++;
+      }
+      document.getElementById('matches')!.textContent = count
+        ? ''
+        : 'No notes match. Try another search or topic.';
+    }
+    filters.hidden = false;
+    filters.addEventListener('input', filter);
+    filter();
+  }
+</script>

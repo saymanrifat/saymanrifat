@@ -10,3 +10,9 @@ export function dateLabel(date: string, full = false) {
     year: 'numeric',
   });
 }
+export async function projects() {
+  return (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+}
+export function minutes(body = '') {
+  return Math.max(1, Math.ceil(body.trim().split(/\s+/).length / 220));
+}
