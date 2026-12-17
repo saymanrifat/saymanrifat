@@ -1,0 +1,80 @@
+---
+import { Picture } from 'astro:assets';
+import portrait from '../assets/sayman-rifat-portrait.jpg';
+import Site from '../layouts/Site.astro';
+import Writing from '../components/Writing.astro';
+import { projects, site } from '../lib/config';
+---
+
+<Site>
+  <div class="intro">
+    <Picture
+      src={portrait}
+      formats={['avif', 'webp']}
+      width={88}
+      height={88}
+      densities={[1, 2, 3]}
+      fit="cover"
+      position="top"
+      alt="Sayman Rifat"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <h1>
+      Hi, I’m Sayman<span>.</span>
+    </h1>
+    <p>
+      I’m a software developer in Dhaka, Bangladesh. I build mobile apps, websites, and tools that
+      use AI.
+    </p>
+    <div class="links">
+      <a href={'mailto:' + site.email}>Email me ↗</a>
+      <a href={site.github}>GitHub ↗</a>
+    </div>
+  </div>
+  <section id="work">
+    <h2>Selected work</h2>
+    <ul class="rows work">
+      {projects.map((project) => (
+        <li>
+          <a href={project.href}>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              {project.icon === 'wallet' ? (
+                <path d="M19 8V5a1 1 0 0 0-1-1L5 6a2 2 0 0 0-1.7 2v10a2 2 0 0 0 2 2H20V8H4m16 4h-5v4h5" />
+              ) : (
+                <path d="M3 10v4m4.5-8v12M12 3v18m4.5-14v10M21 10v4" />
+              )}
+            </svg>
+            <span>
+              {project.title}
+              <small>{project.detail}</small>
+            </span>
+            <span aria-hidden="true">{project.href.startsWith('https:') ? '↗' : '→'}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <section id="writing">
+    <div class="heading">
+      <h2>Writing</h2>
+      <a href="/writing">View all →</a>
+    </div>
+    <Writing limit={3} />
+  </section>
+  <section id="now">
+    <h2>Currently</h2>
+    <p>
+      I’m building mobile and web products at <a href={site.companyUrl}>{site.company}</a>.
+    </p>
+    <a href="/now">More about what I’m doing now →</a>
+  </section>
+</Site>

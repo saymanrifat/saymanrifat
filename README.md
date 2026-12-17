@@ -1,46 +1,25 @@
-# Sayman's Personal Site
+# Sayman Rifat
 
-A calm, content-rich, SEO-optimized personal website built with **SvelteKit**. Fully static output (`adapter-static`) for performance and SEO.
+Static personal site built with Astro, TypeScript and Markdown. Use Node 24 LTS or newer and npm.
 
-## Stack
-- **SvelteKit** (Vite + adapter-static)
-- **Svelte 5** runes (`$props`, `$derived`, `$state`)
-- **TypeScript**
-- Self-hosted fonts (Inter, Instrument Serif, JetBrains Mono) via `@fontsource`
-- Dark/light theme — no-flash init, localStorage persistence, system-preference fallback
+## Development
 
-## Pages
-- `/` — Home (hero, selected work, about / right now, experience, notes, contact)
-- `/about` — About (bio, experience, principles)
-- `/skills` — Skills & stack
-- `/writing` — Notes & essays
-- `/writing/[slug]` — Individual notes (prerendered)
-- `/now` — Now (what I'm focused on)
-- `/contact` — Contact
-- `/404` — Not found
-- `/robots.txt` & `/sitemap.xml` — generated at build time
+- `npm ci` installs the locked dependencies.
+- `npm run dev` starts the development server.
+- `npm run check` checks types and templates.
+- `npm run build` generates the static site in `dist/`.
+- `npm run preview` serves the production build locally.
 
-## Local dev
-```bash
-npm install
-npm run dev        # dev server
-npm run build      # production build -> /build
-npm run preview    # preview the production build
-npm run check      # svelte-check / types
-```
+## Editing
 
-## Editing content
-All site content (name, tagline, skills, experience, principles, projects, notes, socials) lives in `src/lib/config.ts`.
+Edit profile details, navigation, projects, skills, experience and current activities in `src/lib/config.ts`. Edit individual page introductions in `src/pages/`. The shared layout generates metadata, theme controls and navigation.
 
-## SEO
-- Per-page `<title>`, description, canonical, Open Graph & Twitter cards (`Seo.svelte`)
-- JSON-LD `Person` / `WebSite` (and `BlogPosting` on notes)
-- `robots.txt` + `sitemap.xml`
-- `trailingSlash: 'always'` so static hosts serve `/about` from `about/index.html`
-- Route-level prerendering, including note pages via `entries()`
+To publish a note, add a Markdown file under `src/content/writing/`. Its filename becomes the permanent URL under `/writing/`. Copy an existing file's frontmatter and supply a title, excerpt, date (YYYY-MM-DD) and tags. Add an optional `updated` date after substantive revisions. Start body headings at level two. All entries publish on build and appear in the archive, sitemap and RSS feed.
 
-## Theme
-`src/lib/stores/theme.ts` — dark/light toggle. Persists to `localStorage['sayman-theme']`, defaults to system preference, no flash-of-wrong-theme (inline init script in `+layout.svelte`).
+Run `npm run assets` after modifying the icon or social card generator. Check the generated card visually because text rendering uses local system fonts. Astro optimizes the portrait at build time.
 
-## License
-Private / personal use.
+## Hosting
+
+Vercel builds with `npm run build` and serves `dist/`. Keep www.saymanrifat.com as the primary domain and redirect the apex to it. Vercel handles extensionless URLs and removes trailing slashes. Astro preview only serves the canonical paths. When adding a standalone page, include it in the sitemap endpoint.
+
+After deployment verify the domain redirect, slash normalization, missing page status, `/sitemap.xml`, `/robots.txt` and `/rss.xml`. Check indexing in Search Console after recrawling.

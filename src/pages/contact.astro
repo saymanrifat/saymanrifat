@@ -1,0 +1,25 @@
+---
+import Site from '../layouts/Site.astro';
+import { site } from '../lib/config';
+---
+
+<Site
+  title="Contact"
+  description="Contact Sayman Rifat by email about a project or collaboration, or follow his work on GitHub."
+>
+  <h1>Say hello</h1>
+  <p>I’m available for select projects. Tell me what you’re building and how I can help.</p>
+  <ul class="rows">
+    <li>
+      <a href={'mailto:' + site.email}>
+        {site.email}
+        <span>↗</span>
+      </a>
+    </li>
+    <li>
+      <a href={site.github}>
+        GitHub · @saymanrifat<span>↗</span>
+      </a>
+    </li>
+  </ul>
+</Site>

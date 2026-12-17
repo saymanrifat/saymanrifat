@@ -1,0 +1,25 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Site from '../../layouts/Site.astro';
+import { posts, dateLabel } from '../../lib/posts';
+export async function getStaticPaths() {
+  return (await posts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+interface Props {
+  post: CollectionEntry<'writing'>;
+}
+const { post } = Astro.props;
+const { title, excerpt, date, updated } = post.data;
+const { Content } = await render(post);
+---
+
+<Site {title} description={excerpt} {date} {updated}>
+  <article class="prose">
+    <h1>{title}</h1>
+    <p class="byline">
+      <a href="/about">Sayman Rifat</a> · <time datetime={date}>{dateLabel(date, true)}</time>
+    </p>
+    <Content />
+  </article>
+  <a href="/writing">← All writing</a>
+</Site>

@@ -1,0 +1,18 @@
+---
+import { posts, dateLabel } from '../lib/posts';
+interface Props {
+  limit?: number;
+}
+const entries = (await posts()).slice(0, Astro.props.limit);
+---
+
+<ul class="rows">
+  {entries.map(({ id, data }) => (
+    <li>
+      <a href={'/writing/' + id}>
+        <span>{data.title}</span>
+        <time datetime={data.date}>{dateLabel(data.date)}</time>
+      </a>
+    </li>
+  ))}
+</ul>

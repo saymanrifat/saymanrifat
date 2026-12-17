@@ -1,0 +1,18 @@
+---
+import Site from '../layouts/Site.astro';
+import { skillGroups } from '../lib/config';
+---
+
+<Site
+  title="Skills and tools"
+  description="Languages, frameworks, and tools Sayman Rifat uses for native mobile apps, web development, and AI integrations."
+>
+  <h1>Skills and tools</h1>
+  {skillGroups.map((group) => (
+    <section class="entry">
+      <h2>{group.label}</h2>
+      <p>{group.skills.join(' · ')}</p>
+    </section>
+  ))}
+  <a href="/about">About my work →</a>
+</Site>

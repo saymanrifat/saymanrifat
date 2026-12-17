@@ -1,0 +1,45 @@
+---
+import Site from '../layouts/Site.astro';
+import { experience, principles, site } from '../lib/config';
+---
+
+<Site
+  title="About"
+  description="Meet Sayman Rifat, a software developer at Umber Lab in Dhaka working across Android, iOS, and the web."
+>
+  <h1>About me</h1>
+  <div class="prose">
+    <p>
+      I’m {site.name}, a software developer based in Dhaka, Bangladesh. At {site.company}, I work on
+      everything from the screens people tap to the APIs behind them and the releases that get them
+      onto devices.
+    </p>
+    <p>
+      Outside work, I build small tools for language practice and developer productivity. I{' '}
+      <a href="/writing">write about</a> what I learn along the way.
+    </p>
+  </div>
+  <section>
+    <div class="heading">
+      <h2>Experience</h2>
+      <a href="/skills">My skills →</a>
+    </div>
+    {experience.map((job) => (
+      <div class="entry">
+        <h3>
+          {job.role} · {job.company}
+        </h3>
+        <p>{job.summary}</p>
+      </div>
+    ))}
+  </section>
+  <section>
+    <h2>How I work</h2>
+    {principles.map((item) => (
+      <div class="entry">
+        <h3>{item.title}</h3>
+        <p>{item.body}</p>
+      </div>
+    ))}
+  </section>
+</Site>

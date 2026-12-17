@@ -1,0 +1,19 @@
+---
+import Site from '../layouts/Site.astro';
+import { now } from '../lib/config';
+---
+
+<Site
+  title="Now"
+  description="What Sayman Rifat is working on and reading, from spoken English practice with AI to software design."
+>
+  <h1>Now</h1>
+  <p>What I’m focused on in {now.updated}.</p>
+  {now.items.map((item) => (
+    <section class="entry">
+      <h2>{item.title}</h2>
+      <p>{item.detail}</p>
+    </section>
+  ))}
+  <a href="https://nownownow.com/about">About the now page movement ↗</a>
+</Site>
